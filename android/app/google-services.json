@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "294731192906",
+    "project_id": "pentiachatproject",
+    "storage_bucket": "pentiachatproject.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:294731192906:android:9f8ef8ac3879b0d2c764b3",
+        "android_client_info": {
+          "package_name": "com.pentiachatproject"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBPa2v-FovbPnm7Hmy2vGGu3rfyRxxYH34"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
