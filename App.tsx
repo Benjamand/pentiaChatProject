@@ -6,86 +6,56 @@
  */
 
 import auth from '@react-native-firebase/auth';
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { useEffect, useState } from 'react';
-import { Button, StatusBar, StyleSheet, Text, useColorScheme, View } from 'react-native';
+import { GoogleSignin } from '@react-native-google-signin/google-signin';
+import { NavigationContainer } from '@react-navigation/native';
+import { useEffect } from 'react';
+import { StyleSheet, useColorScheme } from 'react-native';
 import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
+  SafeAreaProvider
 } from 'react-native-safe-area-context';
-
-
+import { AuthProvider } from './src/context/AuthContext';
+import RootNavigator from './src/navigation/RootNavigator';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
 
+  useEffect(() => {
+    GoogleSignin.configure({
+      webClientId: '294731192906-mjmme3162meat57a85r7o135auvob7ep.apps.googleusercontent.com',
+    });
+  }, []);
+
+  useEffect(() => {
+    auth()
+      .getRedirectResult()
+      .then(result => {
+        if (result?.user) {
+          console.log('Facebook login success');
+        }
+      })
+      .catch(e => console.error('Redirect error', e));
+  }, []);
+
+  if (__DEV__) {
+    const originalHandler = ErrorUtils.getGlobalHandler();
+
+
+    ErrorUtils.setGlobalHandler((error, isFatal) => {
+      console.error('GLOBAL ERROR:', error);
+      originalHandler(error, isFatal);
+    });
+  }
+
   return (
     <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
+      <AuthProvider>
+        <NavigationContainer>
+          <RootNavigator />
+        </NavigationContainer>
+      </AuthProvider>
     </SafeAreaProvider>
   );
 }
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-  const [user, setUser] = useState<any>(null);
-
-  useEffect(() => {
-    const unsubscribe = auth().onAuthStateChanged(setUser);
-    return unsubscribe;
-  }, []);
-
-  const signIn = async () => {
-    try {
-      await auth().signInWithEmailAndPassword(
-        'test@example.com',
-        'password123'
-      );
-    } catch (e: any) {
-      console.error(e.message);
-    }
-  };
-
-  const signUp = async () => {
-    try {
-      await auth().createUserWithEmailAndPassword(
-        'test@example.com',
-        'password123'
-      );
-    } catch (e: any) {
-      console.error(e.message);
-    }
-  };
-
-  const signOut = async () => {
-    await auth().signOut();
-  };
-
-  return (
-    <View style={styles.container}>
-      <Text style={{ fontSize: 18, marginBottom: 16 }}>
-        {user ? `Logged in as ${user.email}` : 'Not logged in'}
-      </Text>
-
-      {!user ? (
-        <>
-          <Button title="Sign In" onPress={signIn} />
-          <Button title="Sign Up" onPress={signUp} />
-        </>
-      ) : (
-        <Button title="Sign Out" onPress={signOut} />
-      )}
-
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-
 
 const styles = StyleSheet.create({
   container: {
