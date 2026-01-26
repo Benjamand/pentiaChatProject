@@ -4,7 +4,7 @@ import { Button, Text, TextInput, View } from 'react-native';
 // import { FacebookButton } from '../../UI/Buttons/FacebookButton';
 import { GoogleButton } from '../../UI/Buttons/GoogleButton';
 
-export default function LoginScreen() {
+export default function LoginScreen({ navigation }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
@@ -25,6 +25,10 @@ export default function LoginScreen() {
 
       <Button title="Sign In" onPress={signIn} />
       <GoogleButton />
+      <Button
+        title="Go to Register"
+        onPress={() => navigation.navigate('Register')}
+      />
     </View>
   );
 }

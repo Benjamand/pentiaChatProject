@@ -2,7 +2,7 @@ import auth from '@react-native-firebase/auth';
 import React, { useState } from 'react';
 import { Alert, Button, TextInput, View } from 'react-native';
 
-export default function RegisterScreen() {
+export default function RegisterScreen({ navigation, route }: RegisterScreenProps) {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [loading, setLoading] = useState(false);
@@ -21,7 +21,9 @@ export default function RegisterScreen() {
         try {
             setLoading(true);
             await auth().createUserWithEmailAndPassword(email, password);
-            // navigate to home / profile setup here
+
+            navi
+
         } catch (error) {
             let errorMessage = "Failed to do something exceptional";
             if (error instanceof Error) {

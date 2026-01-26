@@ -1,9 +1,15 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import LoginScreen from '../screens/auth/LoginScreen.tsx';
-import RegisterScreen from '../screens/auth/RegisterScreen.tsx';
+import React from 'react';
+import LoginScreen from '../screens/auth/LoginScreen';
+import RegisterScreen from '../screens/auth/RegisterScreen';
 
 
-const Stack = createNativeStackNavigator();
+export type AuthStackParamList = {
+    Login: undefined;
+    Register: undefined;
+};
+
+const Stack = createNativeStackNavigator<AuthStackParamList>();
 
 
 export function AuthStack() {
