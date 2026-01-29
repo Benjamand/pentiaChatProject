@@ -1,5 +1,6 @@
 import auth, { FirebaseAuthTypes } from '@react-native-firebase/auth';
 import { createContext, useContext, useEffect, useState } from 'react';
+import { createUserProfile } from '../services/firestore/users';
 
 type AuthContextType = {
     user: FirebaseAuthTypes.User | null;

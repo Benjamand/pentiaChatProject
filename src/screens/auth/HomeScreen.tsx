@@ -1,12 +1,30 @@
-import React from 'react';
+import firestore from '@react-native-firebase/firestore';
+import React, { useEffect, useState } from 'react';
 import { FlatList, Text, TouchableOpacity, View } from 'react-native';
 
-const dummyChats = [
-  { id: '1', name: 'Alice', lastMessage: 'Hey!' },
-  { id: '2', name: 'Bob', lastMessage: 'What’s up?' },
-];
+type Chat = {
+  id: string;
+  name: string;
+};
 
 export default function HomeScreen() {
+  const [chats, setChats] = useState<Chat[]>([]);
+
+  useEffect(() => {
+    const unsubscribe = firestore()
+      .collection('Chats')
+      .onSnapshot(snapshot => {
+        const chatList = snapshot.docs.map(doc => ({
+          id: doc.id,
+          ...(doc.data() as { name: string }),
+        }));
+
+        setChats(chatList);
+      });
+
+    return unsubscribe;
+  }, []);
+
   return (
     <View style={{ flex: 1, padding: 16 }}>
       <Text style={{ fontSize: 24, fontWeight: 'bold', marginBottom: 16 }}>
@@ -14,12 +32,14 @@ export default function HomeScreen() {
       </Text>
 
       <FlatList
-        data={dummyChats}
-        keyExtractor={(item) => item.id}
+        data={chats}
+        keyExtractor={item => item.id}
         renderItem={({ item }) => (
-          <TouchableOpacity style={{ paddingVertical: 12 }}>
+          <TouchableOpacity
+            style={{ paddingVertical: 12 }}
+            onPress={() => console.log('Open chat:', item.id)}
+          >
             <Text style={{ fontSize: 16 }}>{item.name}</Text>
-            <Text style={{ color: 'gray' }}>{item.lastMessage}</Text>
           </TouchableOpacity>
         )}
       />
